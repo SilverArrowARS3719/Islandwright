@@ -4,6 +4,7 @@ import { useGame } from '../game/store'
 export function Settings() {
   const s = useGame()
   const [key, setKey] = useState(s.geminiKey)
+  const [sure, setSure] = useState(false)
   return (
     <div className="scrim" onClick={(e) => e.target === e.currentTarget && s.set({ settingsOpen: false })}>
       <div className="glass modal" style={{ width: 'min(480px, calc(100vw - 32px))' }}>
@@ -19,7 +20,8 @@ export function Settings() {
           {(['high', 'low'] as const).map((q) => <button key={q} className={s.quality === q ? 'on' : ''} onClick={() => s.set({ quality: q })}>{q === 'high' ? 'Beautiful' : 'Fast'}</button>)}
         </div>
         <div className="foot">
-          <button className="btn danger" onClick={() => { if (confirm('Start over? Your city will be deleted.')) s.reset() }}>Restart game</button>
+          <button className="btn danger" onClick={() => (sure ? s.reset() : setSure(true))}>{sure ? 'Yes, delete my city' : 'Restart game'}</button>
+          {sure && <button className="btn" onClick={() => setSure(false)}>Cancel</button>}
           <button className="btn primary" onClick={() => { s.set({ geminiKey: key.trim(), settingsOpen: false }); s.notify(key.trim() ? 'Gemini citizens enabled' : 'Using built-in citizens') }}>Save</button>
         </div>
       </div>

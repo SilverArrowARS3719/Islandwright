@@ -192,7 +192,7 @@ export function World() {
         <Lightformer intensity={0.8} position={[-20, 4, -10]} scale={[20, 6, 1]} color="#a9d4ff" />
       </Environment>
       <Terrain showGrid={building} />
-      <City />
+      {phase !== 'setup' && <City />}
       {building && <Placement />}
       {(phase === 'simulate' || phase === 'walk' || phase === 'review') && <Agents />}
       {phase === 'walk' && <Avatar />}
